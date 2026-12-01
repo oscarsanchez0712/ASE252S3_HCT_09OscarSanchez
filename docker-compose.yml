@@ -1,0 +1,33 @@
+services:
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: competency-sqlserver
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_SA_PASSWORD: "YourStrong@Passw0rd"
+    ports:
+      - "1433:1433"
+    volumes:
+      - sqlserver-data:/var/opt/mssql
+    healthcheck:
+      # Creates the database if it does not exist yet; healthy once it succeeds.
+      test: ["CMD-SHELL", "/opt/mssql-tools18/bin/sqlcmd -C -S localhost -U sa -P 'YourStrong@Passw0rd' -Q \"IF DB_ID('competency_db') IS NULL CREATE DATABASE competency_db\" || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 20
+
+  api:
+    build: .
+    container_name: competency-api
+    depends_on:
+      sqlserver:
+        condition: service_healthy
+    environment:
+      DB_URL: "jdbc:sqlserver://sqlserver:1433;databaseName=competency_db;encrypt=true;trustServerCertificate=true"
+      DB_USER: sa
+      DB_PASSWORD: "YourStrong@Passw0rd"
+    ports:
+      - "8080:8080"
+
+volumes:
+  sqlserver-data:

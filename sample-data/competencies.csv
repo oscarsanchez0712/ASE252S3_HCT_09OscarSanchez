@@ -1,0 +1,13 @@
+code,name,description,area,level
+COMP-001,Critical Thinking,Ability to analyze information objectively and make reasoned judgments.,Cognitive Skills,ADVANCED
+COMP-002,Problem Solving,"Identifies problems and designs effective, practical solutions.",Cognitive Skills,INTERMEDIATE
+COMP-003,Effective Communication,Conveys ideas clearly in written and oral form to different audiences.,Communication,INTERMEDIATE
+COMP-004,Teamwork,Collaborates with others to achieve shared goals and respects diverse views.,Interpersonal Skills,BASIC
+COMP-005,Leadership,"Guides, motivates and inspires a team towards objectives.",Interpersonal Skills,ADVANCED
+COMP-006,Digital Literacy,Uses digital tools and platforms safely and productively.,Technology,BASIC
+COMP-007,Web Development,Builds responsive web applications using modern frameworks.,Technology,INTERMEDIATE
+COMP-008,Database Design,Designs normalized relational schemas and writes efficient queries.,Technology,INTERMEDIATE
+COMP-009,Time Management,Plans and prioritizes tasks to meet deadlines.,Personal Effectiveness,BASIC
+COMP-010,Adaptability,"Adjusts quickly to new situations, tools and changing requirements.",Personal Effectiveness,INTERMEDIATE
+COMP-011,Information Security,"Applies good practices to protect data, systems and users.",Technology,ADVANCED
+COMP-012,Ethical Responsibility,Acts with integrity and considers the social impact of decisions.,Professional Ethics,BASIC
